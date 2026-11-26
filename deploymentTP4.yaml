@@ -1,0 +1,52 @@
+# Déploiement Kubernetes de l'application portail
+# 3 réplicas pour assurer la disponibilité de l'application.
+# L'image est déjà présente dans Minikube : IfNotPresent évite un téléchargement inutile.
+# INSTANCE récupère automatiquement le nom du pod via les métadonnées Kubernetes.
+# Les sondes liveness et readiness vérifient respectivement le fonctionnement et la disponibilité.
+# Les requests et limits encadrent les ressources CPU et mémoire du conteneur.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portail
+  labels:
+    app: portail
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: portail
+  template:
+    metadata:
+      labels:
+        app: portail
+    spec:
+      containers:
+        - name: portail
+          image: portail:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: INSTANCE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          livenessProbe:
+            httpGet:
+              path: /vivant
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /sante
+              port: 8000
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

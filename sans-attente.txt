@@ -1,0 +1,12 @@
+portail-1  | [2026-11-19 15:47:54 +0000] [1] [INFO] Starting gunicorn 26.2.0
+portail-1  | [2026-11-19 15:47:54 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+portail-1  | [2026-11-19 15:47:54 +0000] [1] [INFO] Using worker: sync
+portail-1  | [2026-11-19 15:47:54 +0000] [8] [INFO] Booting worker with pid: 8
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Thu, 19 Nov 2026 15:47:56 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 80
+
+{"base":"ok","cache":"ok","instance":"portail-a","statut":"ok","version":"1.0"}

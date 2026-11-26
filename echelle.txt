@@ -1,0 +1,26 @@
+MISE À L'ÉCHELLE — TP4
+
+Montée en charge :
+- Commande : kubectl scale deployment/portail --replicas=10
+- Résultat : 10 pods ont atteint l'état 1/1 Running.
+- Vérification des endpoints : 10 adresses IP (la sortie affichait 3 adresses puis « + 7 more »).
+
+Durée :
+La durée exacte entre le lancement de la commande et le moment où les 10 pods étaient prêts
+n'a pas été mesurée avec un chronomètre. Les événements kubectl montrent les derniers pods
+passés à Ready autour de 14 à 17 secondes après leur création, mais cette indication d'âge
+ne constitue pas la durée totale de mise à l'échelle.
+
+Descente en charge :
+- Commande : kubectl scale deployment/portail --replicas=2
+- Résultat final : 2 pods 1/1 Running.
+- Endpoints finaux : 10.244.0.3:8000 et 10.244.0.5:8000.
+
+Journal de requêtes :
+- Une seule réponse en échec (code 0) a été trouvée dans boucle.txt : 12:57:33.865.
+- Les 30 dernières lignes consultées ensuite étaient toutes en HTTP 200.
+- Le moment exact de l'échec ne permet pas de l'associer avec certitude à la descente en charge.
+
+Conclusion :
+Le Deployment a accepté le passage de 3 à 10 réplicas puis de 10 à 2 réplicas.
+Le service a terminé avec deux endpoints actifs.
