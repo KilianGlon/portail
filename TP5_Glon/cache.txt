@@ -1,0 +1,15 @@
+TP3 - Mesures du cache Docker
+
+Les durees ci-dessous sont relevees sur les captures du document « TP 3 devops.docx ».
+Elles sont indicatives et dependent de la machine et du cache local.
+
+1) Dockerfile avec l'ordre correct (COPY requirements.txt puis pip install avant COPY . .)
+- Reconstruction apres modification de portail.py : environ 5,8 s (capture « Avec modification », page 1).
+- Reconstruction sans modification : environ 1,4 s (capture « Sans modification », page 1).
+
+2) COPY . . place avant l'installation des dependances
+- Reconstruction sans modification : environ 8,0 s (capture page 2).
+- Reconstruction avec modification : environ 8,2 s (capture page 2).
+
+Conclusion :
+Placer requirements.txt et l'installation des dependances avant la copie du code permet de conserver la couche d'installation en cache lorsque seul le code applicatif change. L'ordre inverse invalide plus facilement cette couche et augmente le temps de reconstruction.

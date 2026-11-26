@@ -1,0 +1,23 @@
+# Controle de version et fichiers locaux
+.git
+.gitignore
+
+# Secrets et variables d'environnement
+.env
+.env.*
+mdp_base.txt
+*mdp*
+*.secret
+
+# Environnements Python et caches
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+
+# Fichiers temporaires et systeme
+*.log
+.DS_Store
+Thumbs.db

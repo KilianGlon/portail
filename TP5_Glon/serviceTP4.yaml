@@ -1,0 +1,15 @@
+# Service NodePort : expose le portail sur un port du nœud Minikube.
+# Le sélecteur cible les pods portant le label app=portail.
+# Le port 80 du service redirige vers le port 8000 des conteneurs.
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: portail
+spec:
+  type: NodePort
+  selector:
+    app: portail
+  ports:
+    - port: 80
+      targetPort: 8000
