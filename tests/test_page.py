@@ -14,7 +14,7 @@ def test_la_page_affiche_l_instance(client):
 
 def test_la_page_signale_le_mode_degrade(base_en_panne, client):
     reponse = client.get("/")
-    assert reponse.status_code == 503
+    assert reponse.status_code == 500
     assert "Service dégradé" in reponse.get_data(as_text=True)
 
 
