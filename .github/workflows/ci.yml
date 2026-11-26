@@ -52,7 +52,7 @@ jobs:
         with:
           push: true
           tags: |
-            ghcr.io/${{ steps.image.outputs.name }}:${{ github.sha }}
-            ghcr.io/${{ steps.image.outputs.name }}:latest
+            ghcr.io/kilian/portail:${{ github.sha }}
+            ghcr.io/kilian/portail:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
