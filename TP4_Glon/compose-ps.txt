@@ -1,0 +1,21 @@
+TP3 - Verification Docker Compose
+
+Les captures de la page 4 du document « TP 3 devops.docx » montrent les trois services :
+- portail (image portail:1.0, port hote 8080 vers port conteneur 8000) ;
+- base (image postgres:16, port 5432) ;
+- cache (image redis:7-alpine, port 6379).
+
+La capture de l'etat stabilise indique :
+- portail-base-1 : Up, (healthy) ;
+- portail-cache-1 : Up ;
+- portail-portail-1 : Up, port 8080 publie.
+
+Le fichier compose.yaml utilise depends_on avec condition: service_healthy et un healthcheck pg_isready pour attendre que PostgreSQL soit pret.
+
+Comportement sans condition d'attente :
+Le document contient la sortie de lancement de Gunicorn et une reponse HTTP 200 a /sante pendant le scenario sans attente. Les captures de la page 4 montrent ensuite le demarrage stabilise des trois services. L'enonce demande de comparer les deux comportements ; la condition service_healthy est conservee dans la configuration finale.
+
+Commandes utiles :
+docker compose up -d
+docker compose ps
+docker compose logs portail
