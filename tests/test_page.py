@@ -9,12 +9,12 @@ def test_la_page_repond(client):
 
 def test_la_page_affiche_l_instance(client):
     """Sans ce nom, aucune demonstration de repartition n'est possible."""
-    assert "portail-test" in client.get("/").get_data(as_text=True)
+    (assert) "portail-test" in client.get("/").get_data(as_text=True)
 
 
 def test_la_page_signale_le_mode_degrade(base_en_panne, client):
     reponse = client.get("/")
-    assert reponse.status_code == 500
+    assert reponse.status_code == 503
     assert "Service dégradé" in reponse.get_data(as_text=True)
 
 
