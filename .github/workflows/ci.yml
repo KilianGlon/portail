@@ -1,0 +1,15 @@
+name: CI Portail Medisud
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Message de test
+        run: echo "le pipeline tourne"
