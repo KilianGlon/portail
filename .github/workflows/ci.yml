@@ -52,8 +52,8 @@ jobs:
         with:
           push: true
           tags: |
-            ghcr.io/kilianglon/portail:${{ github.sha }}
-            ghcr.io/kilianglon/portail:latest
+            ghcr.io/KilianGlon/portail:${{ github.sha }}
+            ghcr.io/KilianGlon/portail:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
   deploiement:
