@@ -8,7 +8,21 @@ on:
   pull_request:
 
 jobs:
+  # 1. Détection des secrets dans le dépôt
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer tout l'historique Git
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Analyser les secrets avec Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+
+  # 2. Tests Python uniquement si Gitleaks réussit
   test:
+    needs: secrets
     runs-on: ubuntu-latest
 
     steps:
@@ -28,6 +42,7 @@ jobs:
       - name: Lancer les tests
         run: pytest -q
 
+  # 3. Construction et publication de l'image Docker
   image:
     needs: test
     runs-on: ubuntu-latest
