@@ -42,3 +42,15 @@ jobs:
           ghcr.io/${{ steps.image.outputs.name }}:latest
         cache-from: type=gha
         cache-to: type=gha,mode=max
+ deploiement:
+    needs: image
+    runs-on: self-hosted
+
+    steps:
+      - name: Deployer l'image de ce commit
+        run: |
+          kubectl set image deployment/portail `
+            portail=ghcr.io/${{ github.repository }}:${{ github.sha }}
+
+      - name: Verifier que le deploiement a ABOUTI
+        run: kubectl rollout status deployment/portail --timeout=120s        
